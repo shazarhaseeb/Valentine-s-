@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0F141C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>MechHQ • Hadiya | AKTU B.Tech Mechanical Engineering</title>
+  
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+    
+    <!-- Top Sticky Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-logo">
+            <img src="./icon.svg" alt="MechHQ Icon" width="34" height="34">
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">MechHQ • B.Tech ME</div>
+            <div class="brand-subtitle">Tumhare poore B.Tech safar ke liye ✨</div>
+          </div>
+        </div>
+        <div class="header-badge" id="headerSemBadge">
+          <span class="pulse-dot"></span>
+          <span id="headerSemText">Sem 1 • Active</span>
+        </div>
+      </div>
+      
+      <!-- 4-Year Progress Line -->
+      <div class="header-progress-wrap">
+        <div class="header-progress-info">
+          <span id="overallProgressText">1 of 8 Semesters Unlocked (12.5%)</span>
+          <span class="gold-text" id="overallCgpaText">CGPA: --</span>
+        </div>
+        <div class="header-progress-bar">
+          <div class="header-progress-fill" id="overallProgressBar" style="width: 12.5%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Tabs -->
+    <main class="app-main" id="mainContent">
+
+      <!-- ========================================== -->
+      <!-- TAB 1: 🏠 ROADMAP (4-Year Level-Up Hub) -->
+      <!-- ========================================== -->
+      <section class="tab-panel active" id="tabRoadmap">
+        <!-- 1st-Year Group Switcher Card -->
+        <div class="glass-card group-switcher-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag teal">AKTU 1st-Year Group</span>
+              <h2 class="card-title">Subject Stream Selection</h2>
+            </div>
+            <div class="group-toggle-wrap">
+              <button type="button" class="group-btn active" id="btnGroupPhysics" data-group="physics">
+                ⚛️ Physics Group
+              </button>
+              <button type="button" class="group-btn" id="btnGroupChemistry" data-group="chemistry">
+                🧪 Chemistry Group
+              </button>
+            </div>
+          </div>
+          <p class="card-caption" id="groupDesc">
+            Physics Group active: Studying Engg Physics, Engg Mathematics-I, Basic Electrical, PPS, and Fundamentals of Mechanical Engg.
+          </p>
+        </div>
+
+        <!-- Semester Timeline Stream -->
+        <div class="semester-stream" id="semesterList">
+          <!-- Dynamic Semester Cards Rendered Here -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 2: 📊 TRACKER (Attendance + SGPA/CGPA) -->
+      <!-- ========================================== -->
+      <section class="tab-panel" id="tabTracker">
+        <!-- 75% Attendance Guardian Overview -->
+        <div class="glass-card attendance-overview-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag gold">AKTU Requirement</span>
+              <h2 class="card-title">75% Attendance Guardian</h2>
+            </div>
+            <button type="button" class="btn-action-small" id="btnAddSubject">
+              + Custom Subject
+            </button>
+          </div>
+          
+          <div class="attendance-stat-row">
+            <div class="stat-box">
+              <div class="stat-num" id="overallAttPercent">0%</div>
+              <div class="stat-label">Total Average</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num gold-text" id="totalAttClasses">0 / 0</div>
+              <div class="stat-label">Attended / Total</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-pill-live" id="overallAttStatus">No Data</div>
+              <div class="stat-label">Status</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Subject Cards List -->
+        <div class="attendance-list" id="attendanceList">
+          <!-- Dynamically populated subjects -->
+        </div>
+
+        <!-- AKTU SGPA Calculator & CGPA Progression -->
+        <div class="glass-card gpa-hub-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag teal">AKTU 10-Point Scale</span>
+              <h2 class="card-title">SGPA & CGPA Hub</h2>
+            </div>
+            <div class="sgpa-live-score">
+              Live SGPA: <span class="gold-text" id="liveSgpaScore">0.00</span>
+            </div>
+          </div>
+
+          <p class="card-caption">
+            Calculate your semester SGPA based on subject credits and AKTU letter grades (O/A+ = 10, A = 9, B+ = 8, B = 7, C = 6, D = 5, F = 0).
+          </p>
+
+          <div class="sgpa-subjects-table" id="sgpaSubjectsTable">
+            <!-- Dynamically populated grade inputs -->
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- 8-Semester CGPA Progression Overview -->
+          <div class="cgpa-history-section">
+            <h3 class="subheading">4-Year CGPA Progression (Sem 1 to 8)</h3>
+            <div class="cgpa-bars-container" id="cgpaBarsContainer">
+              <!-- Dynamically populated bars -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 3: ⚙️ TOOLKIT (Mechanical Core Tools) -->
+      <!-- ========================================== -->
+      <section class="tab-panel" id="tabToolkit">
+        <!-- Mechanical Unit Converter -->
+        <div class="glass-card converter-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag teal">Live Converter</span>
+              <h2 class="card-title">Mechanical Engineering Units</h2>
+            </div>
+          </div>
+
+          <!-- Category Chips -->
+          <div class="converter-categories" id="converterCategoryChips">
+            <button type="button" class="chip active" data-cat="pressure">Pressure</button>
+            <button type="button" class="chip" data-cat="energy">Energy</button>
+            <button type="button" class="chip" data-cat="power">Power</button>
+            <button type="button" class="chip" data-cat="force">Force & Torque</button>
+            <button type="button" class="chip" data-cat="angle">Angle & Speed</button>
+            <button type="button" class="chip" data-cat="temperature">Temperature</button>
+          </div>
+
+          <!-- Converter Conversion Controls -->
+          <div class="converter-box">
+            <div class="converter-col">
+              <label class="input-label" for="convInputVal">Value</label>
+              <input type="number" id="convInputVal" class="dark-input" value="1" step="any">
+              <select id="convFromUnit" class="dark-select"></select>
+            </div>
+
+            <div class="converter-swap-wrap">
+              <button type="button" class="btn-swap" id="btnSwapUnits" title="Swap Units">⇄</button>
+            </div>
+
+            <div class="converter-col">
+              <label class="input-label" for="convOutputVal">Converted Result</label>
+              <input type="text" id="convOutputVal" class="dark-input output-val" readonly value="">
+              <select id="convToUnit" class="dark-select"></select>
+            </div>
+          </div>
+          <div class="converter-formula-hint" id="convFormulaHint"></div>
+        </div>
+
+        <!-- Searchable Formula Quick-Sheet -->
+        <div class="glass-card formulas-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag gold">40+ Formulas</span>
+              <h2 class="card-title">Formula Quick-Sheet</h2>
+            </div>
+          </div>
+
+          <div class="formula-search-wrap">
+            <input type="text" id="formulaSearchInput" class="dark-input search-input" placeholder="🔍 Search formulas (e.g. Bernoulli, Hooke, Carnot, Euler)...">
+          </div>
+
+          <!-- Formula Category Chips -->
+          <div class="formula-categories" id="formulaCategoryChips">
+            <button type="button" class="chip active" data-filter="all">All</button>
+            <button type="button" class="chip" data-filter="maths_physics">Sem 1 Maths & Physics</button>
+            <button type="button" class="chip" data-filter="fme_mechanics">FME / Mechanics</button>
+            <button type="button" class="chip" data-filter="thermo">Thermodynamics</button>
+            <button type="button" class="chip" data-filter="fluid_som">Fluid & SOM</button>
+          </div>
+
+          <div class="formula-grid" id="formulaGrid">
+            <!-- Dynamically populated formulas -->
+          </div>
+        </div>
+
+        <!-- Quick Study Notes & PYQ Vault -->
+        <div class="glass-card notes-vault-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag teal">Personal Drive Vault</span>
+              <h2 class="card-title">Study Notes & PYQ Vault</h2>
+            </div>
+            <button type="button" class="btn-action-small" id="btnAddNote">
+              + Add Note / Link
+            </button>
+          </div>
+
+          <p class="card-caption">
+            Save your Google Drive lecture links, AKTU previous year question papers, or handwritten short notes.
+          </p>
+
+          <div class="notes-vault-list" id="notesVaultList">
+            <!-- Dynamically populated notes -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- TAB 4: ⏱️ FOCUS (Timer, Tasks, Mood Boost) -->
+      <!-- ========================================== -->
+      <section class="tab-panel" id="tabFocus">
+        <!-- Pomodoro Study Timer -->
+        <div class="glass-card pomodoro-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag teal">Focus Engine</span>
+              <h2 class="card-title">Pomodoro Study Timer</h2>
+            </div>
+            <div class="pomo-streak-badge" id="pomoStreakBadge">
+              🔥 <span id="pomoSessionsCount">0</span> sessions today
+            </div>
+          </div>
+
+          <!-- Mode Selectors -->
+          <div class="pomo-modes">
+            <button type="button" class="pomo-mode-btn active" data-minutes="25" data-mode="focus">25m Study</button>
+            <button type="button" class="pomo-mode-btn" data-minutes="5" data-mode="short">5m Break</button>
+            <button type="button" class="pomo-mode-btn" data-minutes="15" data-mode="long">15m Break</button>
+          </div>
+
+          <!-- Circular SVG Ring Timer -->
+          <div class="pomo-timer-display">
+            <div class="timer-ring-container">
+              <svg class="timer-ring" width="220" height="220" viewBox="0 0 220 220">
+                <circle class="timer-ring-bg" cx="110" cy="110" r="96" />
+                <circle class="timer-ring-progress" id="timerRingCircle" cx="110" cy="110" r="96" />
+              </svg>
+              <div class="timer-time-text">
+                <span class="time-main" id="timerTime">25:00</span>
+                <span class="time-status" id="timerStatusLabel">Study Focus</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="pomo-controls">
+            <button type="button" class="btn-primary" id="btnTimerStart">Start Session</button>
+            <button type="button" class="btn-secondary" id="btnTimerReset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Assignments & Lab Checklist -->
+        <div class="glass-card tasks-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag gold">Assignments & Labs</span>
+              <h2 class="card-title">Work Checklist</h2>
+            </div>
+          </div>
+
+          <form id="formAddTask" class="task-add-form">
+            <input type="text" id="taskTitleInput" class="dark-input" placeholder="Task name (e.g. Physics Lab Exp 4, FME Assignment 2)..." required>
+            <div class="task-form-subrow">
+              <input type="text" id="taskSubjectInput" class="dark-input" placeholder="Subject (optional)">
+              <input type="date" id="taskDueDateInput" class="dark-input">
+              <button type="submit" class="btn-action-small">Add Task</button>
+            </div>
+          </form>
+
+          <div class="tasks-list" id="tasksList">
+            <!-- Dynamically populated tasks -->
+          </div>
+        </div>
+
+        <!-- Subtle "Thak gayi ho? Yahan dabao 💛" Mood Booster Card -->
+        <div class="glass-card mood-booster-card">
+          <div class="card-header-flex">
+            <div>
+              <span class="badge-tag gold">Daily Warmth</span>
+              <h2 class="card-title">Gentle Boost</h2>
+            </div>
+          </div>
+          <div class="mood-booster-box">
+            <p class="mood-quote-text" id="moodQuoteText">
+              "Mechanical engineering tough hai, lekin tum usse bhi zyada resilient ho. Har unit step by step phodenge!"
+            </p>
+            <button type="button" class="btn-mood-boost" id="btnMoodBoost">
+              Thak gayi ho? Yahan dabao 💛
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (4-Tabs, Fixed, Safe-Area) -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-item active" data-tab="tabRoadmap">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Roadmap</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabTracker">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Tracker</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabToolkit">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Toolkit</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="tabFocus">
+        <span class="nav-icon">⏱️</span>
+        <span class="nav-label">Focus</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: RESULT UNLOCK FLOW ("Mera Result Aa Gaya!") -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="unlockModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge-tag gold" id="unlockModalSemBadge">Semester 1 Result</span>
+          <h2 class="modal-title">Mera Result Aa Gaya! 🎓</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseUnlockModal">×</button>
+      </div>
+
+      <form id="formUnlockSem">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="input-label" for="inputSgpa">Enter SGPA (0.00 – 10.00) *</label>
+            <input type="number" id="inputSgpa" class="dark-input" min="0" max="10" step="0.01" placeholder="e.g. 8.75" required>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="inputSemNote">Short Note / Thoughts (Optional)</label>
+            <textarea id="inputSemNote" class="dark-textarea" rows="2" placeholder="Kaisa raha ye semester? Kuch khas yaad ya motivation..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="inputMarksheetImage">Marksheet Photo (Optional)</label>
+            <input type="file" id="inputMarksheetImage" class="dark-file-input" accept="image/*">
+            <div class="file-hint">Auto-compressed to &lt;25KB to keep storage fast and safe.</div>
+            <div class="image-preview-wrap" id="imagePreviewWrap" style="display: none;">
+              <img id="imagePreviewEl" src="" alt="Marksheet Preview">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelUnlock">Cancel</button>
+          <button type="submit" class="btn-primary" id="btnSubmitUnlock">Unlock Next Semester ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD CUSTOM DRIVE / PYQ LINK -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="addLinkModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge-tag teal">Resource Vault</span>
+          <h2 class="modal-title">Apna PDF / Drive Link Add Karo 📎</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseAddLinkModal">×</button>
+      </div>
+
+      <form id="formAddCustomLink">
+        <input type="hidden" id="linkSubjectId" value="">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="input-label" for="linkTitleInput">Resource Title *</label>
+            <input type="text" id="linkTitleInput" class="dark-input" placeholder="e.g. 2024 Solved PYQs or My Notes" required>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="linkUrlInput">URL / Google Drive Link *</label>
+            <input type="url" id="linkUrlInput" class="dark-input" placeholder="https://drive.google.com/..." required>
+          </div>
+
+          <div class="form-group">
+            <label class="input-label" for="linkCategorySelect">Type / Tag</label>
+            <select id="linkCategorySelect" class="dark-select">
+              <option value="notes">Handwritten Notes</option>
+              <option value="pyq">AKTU PYQ / Solution</option>
+              <option value="syllabus">Syllabus / Guide</option>
+              <option value="video">Lecture / YouTube</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelAddLink">Cancel</button>
+          <button type="submit" class="btn-primary">Save Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: ADD CUSTOM ATTENDANCE SUBJECT -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="addSubjectModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge-tag gold">Attendance Subject</span>
+          <h2 class="modal-title">Add Custom Subject / Lab</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseAddSubjectModal">×</button>
+      </div>
+
+      <form id="formAddSubject">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="input-label" for="newSubjectName">Subject Name *</label>
+            <input type="text" id="newSubjectName" class="dark-input" placeholder="e.g. Mechanical Lab / Workshop" required>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label class="input-label" for="newSubjectPresent">Classes Present</label>
+              <input type="number" id="newSubjectPresent" class="dark-input" min="0" value="0">
+            </div>
+            <div class="form-group">
+              <label class="input-label" for="newSubjectTotal">Total Classes</label>
+              <input type="number" id="newSubjectTotal" class="dark-input" min="0" value="0">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btnCancelAddSubject">Cancel</button>
+          <button type="submit" class="btn-primary">Add Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL: GRADUATION FELICITATION LETTER (SEM 8) -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="graduationModal">
+    <div class="modal-dialog modal-letter">
+      <div class="modal-header">
+        <div>
+          <span class="badge-tag gold">AKTU B.Tech Completed! 🎓</span>
+          <h2 class="modal-title">Congratulations, Er. Hadiya! 🥂</h2>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseGradModal">×</button>
+      </div>
+      <div class="modal-body letter-body">
+        <p class="letter-lead">Dear Hadiya,</p>
+        <p>
+          Chaaron saal... 8 semesters, beshumar derivations, thermodynamic cycles, late-night submission panics, aur exam hall ki nervous heartbeats — aur dekho, <strong>aaj tumne AKTU B.Tech Mechanical Engineering complete kar li!</strong>
+        </p>
+        <p>
+          First semester ke pehle din se lekar final year major project ke defense tak, tumhari mehnat, tumhara patience aur tumhari smile sabse badi taakat rahi hai. Engineering sirf machines ki nahi hoti; it’s about persistence, grit, and believing in yourself when problems look impossible.
+        </p>
+        <p>
+          I am so incredibly proud of the engineer and human being you are. The world has gained a brilliant Mechanical Engineer, and your future is filled with boundless horizons.
+        </p>
+        <div class="letter-signoff">
+          Always cheering for you,<br>
+          <span class="gold-text">With all my love & respect 💛✨</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" id="btnDismissGradModal">Keep as Keepsake 📜</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="./data.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>

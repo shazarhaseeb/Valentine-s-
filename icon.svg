@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#161E2A"/>
+      <stop offset="100%" stop-color="#0F141C"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE8C2"/>
+      <stop offset="50%" stop-color="#F3CFA0"/>
+      <stop offset="100%" stop-color="#D4A76A"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5EEAD4"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <filter id="gearGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background Squircle -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect width="506" height="506" x="3" y="3" rx="109" fill="none" stroke="rgba(243, 207, 160, 0.2)" stroke-width="3"/>
+
+  <!-- Main Champagne Gold Gear (Center-Left) -->
+  <g transform="translate(210, 240)" filter="url(#gearGlow)">
+    <!-- Gear teeth -->
+    <path fill="url(#goldGrad)" d="
+      M -20 -150 L 20 -150 L 26 -115 Q 0 -118 -26 -115 Z
+      M 95 -115 L 125 -85 L 102 -58 Q 80 -76 58 -92 Z
+      M 150 -20 L 150 20 L 115 26 Q 118 0 115 -26 Z
+      M 115 95 L 85 125 L 58 102 Q 76 80 92 58 Z
+      M 20 150 L -20 150 L -26 115 Q 0 118 26 115 Z
+      M -95 115 L -125 85 L -102 58 Q -80 76 -58 92 Z
+      M -150 20 L -150 -20 L -115 -26 Q -118 0 -115 26 Z
+      M -115 -95 L -85 -125 L -58 -102 Q -76 -80 -92 -58 Z
+    "/>
+    <!-- Outer Gear Body Circle -->
+    <circle r="120" fill="url(#goldGrad)"/>
+    <!-- Inner Cutout -->
+    <circle r="80" fill="#0F141C"/>
+    <!-- Center Hub -->
+    <circle r="44" fill="url(#goldGrad)"/>
+    <!-- Center Hole -->
+    <circle r="22" fill="#0F141C"/>
+    <!-- 4 Spokes -->
+    <rect x="-8" y="-76" width="16" height="152" fill="url(#goldGrad)" rx="4"/>
+    <rect x="-76" y="-8" width="152" height="16" fill="url(#goldGrad)" rx="4"/>
+  </g>
+
+  <!-- Smaller Meshing Surgical Teal Gear (Top-Right) -->
+  <g transform="translate(345, 155)" filter="url(#gearGlow)">
+    <!-- 6 Teeth -->
+    <path fill="url(#tealGrad)" d="
+      M -14 -90 L 14 -90 L 18 -68 Q 0 -70 -18 -68 Z
+      M 70 -50 L 88 -22 L 66 -10 Q 55 -25 40 -38 Z
+      M 75 42 L 60 72 L 40 55 Q 52 40 60 22 Z
+      M -14 90 L 14 90 L 18 68 Q 0 70 -18 68 Z
+      M -70 50 L -88 22 L -66 10 Q -55 25 -40 38 Z
+      M -75 -42 L -60 -72 L -40 -55 Q -52 -40 -60 -22 Z
+    "/>
+    <circle r="72" fill="url(#tealGrad)"/>
+    <circle r="46" fill="#0F141C"/>
+    <circle r="25" fill="url(#tealGrad)"/>
+    <circle r="12" fill="#0F141C"/>
+  </g>
+
+  <!-- Subtle Mechanical Crosshair & Accent Dots -->
+  <circle cx="210" cy="240" r="132" fill="none" stroke="rgba(243, 207, 160, 0.35)" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="345" cy="155" r="82" fill="none" stroke="rgba(45, 212, 191, 0.35)" stroke-width="2" stroke-dasharray="4 6"/>
+
+  <!-- Submark "ME" Monogram in Gold -->
+  <text x="256" y="445" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="34" letter-spacing="8" fill="#F3CFA0" text-anchor="middle">MECH • HQ</text>
+  <circle cx="256" cy="466" r="3.5" fill="#2DD4BF"/>
+</svg>
